@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KALBASA SHOP</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080b13;color:white;
+ font-family:Arial,sans-serif;padding:18px;
+}
+header{display:flex;align-items:center;gap:12px;margin:12px 0 25px}
+.logo{
+ width:48px;height:48px;border-radius:15px;
+ background:linear-gradient(135deg,#792cff,#00bfff);
+ display:grid;place-items:center;font-size:25px
+}
+h2{margin:0;font-size:20px}
+small{color:#929bb0}
+.balance{
+ background:linear-gradient(135deg,#24134d,#101b36);
+ border:1px solid #6842d9;border-radius:20px;
+ padding:22px;margin-bottom:20px
+}
+.balance strong{display:block;font-size:29px;margin:12px 0}
+.label{color:#a99aff;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{
+ border:1px solid #343d59;border-radius:16px;
+ padding:19px 10px;background:#151d30;
+ color:white;font-size:15px;font-weight:bold;
+ min-height:90px;cursor:pointer
+}
+button.primary{
+ grid-column:span 2;
+ background:linear-gradient(110deg,#6d28d9,#2563eb);
+ border:0
+}
+button span{display:block;font-size:25px;margin-bottom:9px}
+footer{text-align:center;color:#78839a;margin:25px 0 10px;font-size:12px}
+#page{margin-top:20px}
+.back{margin-top:18px;width:100%;min-height:55px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">🌯</div>
+ <div>
+  <h2>KALBASA SHOP</h2>
+  <small>TEZ • QULAY • ISHONCHLI</small>
+ </div>
+</header>
+
+<div id="home">
+ <div class="balance">
+  <div class="label">💳 MENING BALANSIM</div>
+  <strong>0 so‘m</strong>
+  <small>0.00 USDT</small>
+ </div>
+
+ <div class="grid">
+  <button class="primary" onclick="openPage('numbers')">
+   <span>📱</span>VIRTUAL RAQAM OLISH
+  </button>
+  <button onclick="openPage('balance')">
+   <span>💳</span>Balans
+  </button>
+  <button onclick="openPage('deposit')">
+   <span>➕</span>To‘ldirish
+  </button>
+  <button onclick="openPage('orders')">
+   <span>📋</span>Buyurtmalar
+  </button>
+  <button onclick="openPage('profile')">
+   <span>👤</span>Profil
+  </button>
+  <button class="primary" onclick="openPage('help')">
+   <span>💬</span>Yordam
+  </button>
+ </div>
+</div>
+
+<div id="page" hidden></div>
+<footer>🛡 KALBASA SHOP • Barchasi siz uchun!</footer>
+
+<script>
+const tg = window.Telegram.WebApp;
+tg.ready();
+tg.expand();
+
+const pages = {
+ numbers:["📱 Virtual raqamlar","Davlatlar ro‘yxati tez orada ulanadi."],
+ balance:["💳 Mening balansim","UZS: 0 so‘m\nUSDT: 0.00"],
+ deposit:["➕ Balansni to‘ldirish","To‘lov tizimlari ulanmoqda."],
+ orders:["📋 Buyurtmalarim","Hozircha buyurtmalar mavjud emas."],
+ profile:["👤 Shaxsiy profil","Telegram foydalanuvchi ID: "+(tg.initDataUnsafe?.user?.id || "Aniqlanmadi")],
+ help:["💬 Yordam markazi","Admin: @K5_KALBASA"]
+};
+
+function openPage(name){
+ const p=pages[name];
+ if(!p)return;
+ document.getElementById("home").hidden=true;
+ const page=document.getElementById("page");
+ page.hidden=false;
+ page.innerHTML=`
+ <div class="balance">
+ <div class="label">KALBASA SHOP</div>
+ <h2>${p[0]}</h2>
+ <p style="white-space:pre-line">${p[1]}</p>
+ </div>
+ <button class="back" onclick="goHome()">⬅️ BOSH MENYU</button>`;
+}
+function goHome(){
+ document.getElementById("page").hidden=true;
+ document.getElementById("home").hidden=false;
+}
+</script>
+</body>
+</html>
